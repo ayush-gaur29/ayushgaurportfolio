@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0c0c0c;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Custom Text Stroke Utilities for Luxury Typography */
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.95);
+  color: transparent;
+}
+
+.text-stroke-white-lg {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.95);
+  color: transparent;
+}
+
+@media (min-width: 768px) {
+  .text-stroke-white-responsive {
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.95);
+    color: transparent;
+  }
+}
+
+@media (max-width: 767px) {
+  .text-stroke-white-responsive {
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.95);
+    color: transparent;
+  }
+}
