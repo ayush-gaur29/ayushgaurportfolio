@@ -3,3 +3,6 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/login
 
+Sitemap: https://ayushgaurportfolio.pages.dev/sitemap.xml
+
+
