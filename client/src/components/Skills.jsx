@@ -108,53 +108,134 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* Categorized Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((cat, idx) => (
-            <motion.div
-              key={cat.category}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className={`p-7 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#ff2a2a]/50 hover:bg-white/[0.035] transition-all duration-300 flex flex-col justify-between group shadow-xl ${cat.colSpan}`}
-            >
-              <div>
-                {/* Category Meta Tag */}
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-[11px] font-mono font-bold tracking-widest text-[#ff2a2a] uppercase">
-                    {cat.tag}
-                  </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-[#ff2a2a] transition-colors" />
-                </div>
+        {/* Unified Reference-Inspired Skills Panel */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6 }}
+          className="relative rounded-[32px] sm:rounded-[44px] p-7 sm:p-12 lg:p-14 border border-white/15 bg-gradient-to-br from-[#1d1216] via-[#140e12] to-[#0e0c10] shadow-[0_30px_90px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden"
+        >
+          {/* Subtle Inner Ambient Glow */}
+          <div className="absolute -top-24 -left-24 w-80 h-80 bg-[radial-gradient(circle,rgba(255,42,42,0.18)_0%,transparent_70%)] pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-[radial-gradient(circle,rgba(255,42,42,0.1)_0%,transparent_70%)] pointer-events-none" />
 
-                {/* Category Title */}
-                <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-white transition-colors mb-2 uppercase tracking-tight">
-                  {cat.category}
-                </h3>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            {/* Left Column: Languages (01), Backend & APIs (02), Databases (04) */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-10 lg:pr-8 lg:border-r lg:border-white/10">
+              {[skillCategories[0], skillCategories[1], skillCategories[3]].map((cat, idx) => (
+                <motion.div
+                  key={cat.category}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="group"
+                >
+                  <div className="flex flex-wrap items-center gap-3 mb-2">
+                    <h3 className="text-xl sm:text-2xl font-black italic tracking-tight text-white">
+                      {cat.category}
+                    </h3>
+                    <span className="px-3 py-0.5 rounded-full border border-white/25 text-[10px] font-mono font-bold tracking-widest text-[#ff2a2a] uppercase">
+                      {cat.tag}
+                    </span>
+                  </div>
 
-                {/* Description */}
-                <p className="text-xs text-white/50 leading-relaxed mb-6 font-normal">
-                  {cat.description}
-                </p>
-              </div>
+                  <p className="text-xs text-white/55 leading-relaxed mb-4 max-w-md">
+                    {cat.description}
+                  </p>
 
-              {/* Skill Badges / Pills */}
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
-                {cat.skills.map((skill) => (
-                  <motion.span
-                    key={skill}
-                    whileHover={{ scale: 1.05 }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#ff2a2a]/70 hover:bg-[#ff2a2a]/10 hover:text-white text-xs font-semibold tracking-wide text-white/80 transition-all duration-200 cursor-default shadow-xs"
+                  {cat.category === 'Backend & APIs' ? (
+                    <div className="flex flex-wrap gap-2.5">
+                      {cat.skills.map((skill) => (
+                        <motion.span
+                          key={skill}
+                          whileHover={{ scale: 1.04, y: -2 }}
+                          className="px-3.5 py-2 rounded-xl bg-black/45 border border-white/12 hover:border-[#ff2a2a]/60 text-xs font-semibold text-white/90 transition-all duration-200 cursor-default shadow-sm"
+                        >
+                          {skill}
+                        </motion.span>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-y-2 text-xs sm:text-sm font-medium text-white/85">
+                      {cat.skills.map((skill, sIdx) => (
+                        <React.Fragment key={skill}>
+                          <span className="hover:text-[#ff2a2a] transition-colors cursor-default">
+                            {skill}
+                          </span>
+                          {sIdx < cat.skills.length - 1 && (
+                            <span className="mx-3 text-white/25 select-none">|</span>
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Right Column: Frontend (03), Tools & Platforms (05) */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-10">
+              {[skillCategories[2], skillCategories[4]].map((cat, idx) => {
+                const mid = Math.ceil(cat.skills.length / 2);
+                const leftList = cat.skills.slice(0, mid);
+                const rightList = cat.skills.slice(mid);
+
+                return (
+                  <motion.div
+                    key={cat.category}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: 0.12 + idx * 0.08 }}
+                    className="group"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff2a2a]/70 group-hover:bg-[#ff2a2a]" />
-                    <span>{skill}</span>
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                    <div className="flex flex-wrap items-center gap-3 mb-2">
+                      <h3 className="text-xl sm:text-2xl font-black italic tracking-tight text-white">
+                        {cat.category}
+                      </h3>
+                      <span className="px-3 py-0.5 rounded-full border border-white/25 text-[10px] font-mono font-bold tracking-widest text-[#ff2a2a] uppercase">
+                        {cat.tag}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-white/55 leading-relaxed mb-5 max-w-md">
+                      {cat.description}
+                    </p>
+
+                    {/* 2-Column Split List with Vertical Divider */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-0">
+                      <ul className="space-y-2.5 sm:pr-6">
+                        {leftList.map((skill) => (
+                          <li
+                            key={skill}
+                            className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/85 hover:text-white transition-colors"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#ff2a2a]/80 shrink-0" />
+                            <span>{skill}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <ul className="space-y-2.5 sm:pl-6 sm:border-l sm:border-white/15">
+                        {rightList.map((skill) => (
+                          <li
+                            key={skill}
+                            className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/85 hover:text-white transition-colors"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#ff2a2a]/80 shrink-0" />
+                            <span>{skill}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
 
       </div>
     </section>

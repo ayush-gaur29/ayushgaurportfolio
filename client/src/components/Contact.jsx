@@ -1,17 +1,9 @@
-import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
+import contactVisual from '../assets/contact-visual.jpg';
 
 const Contact = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-  
-  // Parallax translation for the big text
-  const y = useTransform(scrollYProgress, [0, 1], ["-20%", "30%"]);
-
   // Controlled Form State
   const [formData, setFormData] = useState({
     firstName: '',
@@ -85,146 +77,184 @@ const Contact = () => {
   };
 
   return (
-    <section ref={ref} id="contact" className="bg-[#0a0a0a] w-full min-h-screen relative overflow-hidden flex items-end pt-32 pb-0 md:pb-0 border-t border-gray-900 select-none">
-      {/* Huge Background Text */}
-      <motion.div 
-        style={{ y }}
-        className="absolute top-0 left-0 w-full h-full flex flex-col justify-start items-center overflow-hidden pointer-events-none z-0 pt-16 md:pt-12"
-      >
-        <h1 
-          className="text-[25vw] leading-[0.75] font-black text-white uppercase tracking-tighter select-none scale-y-[1.6] origin-top"
-          style={{ fontFamily: "'Impact', 'Arial Black', sans-serif" }}
+    <section
+      id="contact"
+      className="relative bg-[#0a0a0a] py-20 sm:py-28 px-4 sm:px-8 lg:px-16 border-t border-white/10 select-none overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5 }}
+          className="bg-white text-[#111111] rounded-3xl shadow-2xl overflow-hidden px-6 py-10 sm:p-12 lg:p-16"
         >
-          Contact
-        </h1>
-      </motion.div>
-
-      {/* Form Card Overlay */}
-      <div className="relative z-10 w-full flex justify-end items-end">
-        <div 
-          data-aos="fade-up"
-          className="bg-[#ff2a2a] w-full md:w-[85%] lg:w-[75%] p-8 md:p-16 text-white flex flex-col justify-between shadow-2xl"
-        >
-          <div className="text-xs font-bold tracking-[0.2em] mb-12 md:mb-20 uppercase opacity-90">
-            Reach Me
-          </div>
-
-          <form onSubmit={handleSubmit} className="flex flex-col gap-12 md:gap-16 w-full">
-            <div className="flex flex-col md:flex-row gap-12 md:gap-20 w-full">
-              {/* Left Column */}
-              <div className="flex-1 flex flex-col gap-10">
-                <div className="relative">
-                  <input 
-                    type="text" 
-                    id="firstName" 
-                    value={formData.firstName}
-                    onChange={handleChange}
-                    placeholder="First Name" 
-                    required
-                    className="w-full bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Editorial Visual + Overlapping Headline */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative w-full max-w-[380px] mx-auto lg:mx-0">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#121820] shadow-xl">
+                  <img
+                    src={contactVisual}
+                    alt="Contact portrait"
+                    className="w-full h-full object-cover object-center"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 </div>
-                <div className="relative">
-                  <input 
-                    type="text" 
-                    id="lastName" 
-                    value={formData.lastName}
-                    onChange={handleChange}
-                    placeholder="Last Name" 
-                    className="w-full bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none"
-                  />
+
+                {/* Overlapping Editorial Heading */}
+                <div className="mt-6 lg:mt-0 lg:absolute lg:bottom-8 lg:-right-12 lg:left-8 pointer-events-none">
+                  <span className="inline-block text-[11px] font-mono uppercase tracking-[0.22em] text-[#ff2a2a] font-bold mb-2">
+                    04 // Reach Me
+                  </span>
+                  <h2 className="text-4xl sm:text-5xl font-black tracking-tight leading-none text-[#111111] lg:text-white lg:drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
+                    Contact us
+                  </h2>
+                  <p className="mt-2 text-xs sm:text-sm text-[#555555] lg:text-white/85 max-w-[260px] leading-relaxed">
+                    Tell us more about you and we&apos;ll contact you soon.
+                  </p>
                 </div>
-                <div className="relative">
-                  <input 
-                    type="email" 
-                    id="email" 
+              </div>
+            </div>
+
+            {/* Right Minimalist Underline Form */}
+            <div className="lg:col-span-7 lg:pl-6">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-7 sm:gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-8">
+                  <div>
+                    <label
+                      htmlFor="firstName"
+                      className="block text-xs font-medium text-[#666666] mb-1.5"
+                    >
+                      First Name
+                    </label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      value={formData.firstName}
+                      onChange={handleChange}
+                      placeholder="Your first name"
+                      required
+                      className="w-full bg-transparent border-b border-[#d4d4d4] pb-2.5 text-sm sm:text-base text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-[#111111] transition-colors rounded-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="lastName"
+                      className="block text-xs font-medium text-[#666666] mb-1.5"
+                    >
+                      Last Name
+                    </label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      value={formData.lastName}
+                      onChange={handleChange}
+                      placeholder="Your last name"
+                      className="w-full bg-transparent border-b border-[#d4d4d4] pb-2.5 text-sm sm:text-base text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-[#111111] transition-colors rounded-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-xs font-medium text-[#666666] mb-1.5"
+                  >
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="Email" 
+                    placeholder="you@example.com"
                     required
-                    className="w-full bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none"
+                    className="w-full bg-transparent border-b border-[#d4d4d4] pb-2.5 text-sm sm:text-base text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-[#111111] transition-colors rounded-none"
                   />
                 </div>
-              </div>
 
-              {/* Right Column */}
-              <div className="flex-1 flex flex-col">
-                <div className="relative h-full flex flex-col">
-                  <textarea 
-                    id="message" 
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block text-xs font-medium text-[#666666] mb-1.5"
+                  >
+                    Comments
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={3}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Type your message here" 
+                    placeholder="Tell me about your project or inquiry..."
                     required
-                    className="w-full h-full min-h-[120px] bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium resize-none rounded-none"
-                  ></textarea>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Section */}
-            <div className="flex flex-col md:flex-row gap-12 mt-4 items-start md:items-center justify-between">
-              {/* Left Permission Checkbox & Validation Message */}
-              <div className="flex-1 flex flex-col gap-2">
-                <div className="flex items-start gap-4 text-sm font-medium text-white/90">
-                  <input 
-                    type="checkbox" 
-                    id="permission" 
-                    checked={formData.permission}
-                    onChange={handleChange}
-                    className="mt-1 w-4 h-4 rounded-sm border-white/40 bg-transparent text-white focus:ring-white focus:ring-offset-0 focus:ring-offset-transparent cursor-pointer" 
-                    style={{ accentColor: "white" }}
+                    className="w-full bg-transparent border-b border-[#d4d4d4] pb-2.5 text-sm sm:text-base text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-[#111111] transition-colors resize-none rounded-none"
                   />
-                  <label htmlFor="permission" className="cursor-pointer max-w-[280px] leading-snug">
-                    I give permission to contact me at this email address.
-                  </label>
                 </div>
 
-                {errorMessage && (
-                  <span className="text-xs font-bold text-white bg-black/40 px-3 py-1.5 rounded-md w-fit mt-1 border border-white/20 animate-pulse">
-                    ⚠ {errorMessage}
-                  </span>
-                )}
-              </div>
+                {/* Permission & Validation Feedback */}
+                <div className="space-y-2.5">
+                  <label
+                    htmlFor="permission"
+                    className="flex items-start gap-3 text-xs sm:text-sm text-[#555555] cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      id="permission"
+                      checked={formData.permission}
+                      onChange={handleChange}
+                      className="mt-0.5 w-4 h-4 accent-[#111111] cursor-pointer shrink-0"
+                    />
+                    <span className="leading-snug">
+                      I give permission to contact me at this email address.
+                    </span>
+                  </label>
 
-              {/* Right Button & Status Feedback */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                {status === 'sent' && (
-                  <span className="text-xs font-bold text-white bg-black/40 px-4 py-2 rounded-full border border-white/30 flex items-center gap-1.5 shadow-md">
-                    <span>✓</span> Message sent successfully!
-                  </span>
-                )}
-
-                {status === 'error' && (
-                  <span className="text-xs font-bold text-white bg-black/50 px-4 py-2 rounded-full border border-white/30">
-                    ✕ Failed to send. Please try again.
-                  </span>
-                )}
-
-                <button 
-                  type="submit" 
-                  disabled={status === 'sending'}
-                  className="px-8 py-3 rounded-full border border-white/40 text-white font-bold flex items-center justify-center gap-3 hover:bg-white hover:text-[#ff2a2a] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 group whitespace-nowrap cursor-pointer shadow-lg active:scale-95"
-                >
-                  {status === 'sending' ? (
-                    <>
-                      <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send</span>
-                      <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </>
+                  {errorMessage && (
+                    <p className="text-xs font-semibold text-[#ff2a2a] bg-[#ff2a2a]/10 border border-[#ff2a2a]/25 px-3 py-2 rounded-md">
+                      ⚠ {errorMessage}
+                    </p>
                   )}
-                </button>
-              </div>
-            </div>
-          </form>
 
-        </div>
+                  {status === 'sent' && (
+                    <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-md">
+                      ✓ Message sent successfully!
+                    </p>
+                  )}
+
+                  {status === 'error' && !errorMessage && (
+                    <p className="text-xs font-semibold text-[#ff2a2a] bg-[#ff2a2a]/10 border border-[#ff2a2a]/25 px-3 py-2 rounded-md">
+                      ✕ Failed to send. Please try again.
+                    </p>
+                  )}
+                </div>
+
+                {/* Submit Row */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
+                  <button
+                    type="submit"
+                    disabled={status === 'sending'}
+                    className="w-full sm:w-auto min-w-[160px] px-8 py-3.5 bg-[#111111] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:bg-[#ff2a2a] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-300 flex items-center justify-center gap-2.5 cursor-pointer"
+                  >
+                    {status === 'sending' ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <span>Submit</span>
+                    )}
+                  </button>
+
+                  <p className="text-[11px] text-[#777777] leading-relaxed max-w-[240px]">
+                    By submitting this form, you agree to be contacted regarding your inquiry.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

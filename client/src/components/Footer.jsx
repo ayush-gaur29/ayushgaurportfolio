@@ -25,9 +25,9 @@ export default function Footer() {
 
   const services = [
     'Full Stack Development',
-    'RESTful API Design',
-    'Authentication & Security',
-    'Database Architecture',
+    'Frontend & UI Engineering',
+    'Mobile App UI Design',
+    'API & Database Architecture',
   ];
 
   return (
@@ -62,7 +62,10 @@ export default function Footer() {
               // Experience
             </span>
             <p className="text-sm font-sans font-bold tracking-wide text-white">
-              3+ Full Stack Projects Built
+              17+ Production Projects Built
+            </p>
+            <p className="text-[11px] font-mono uppercase tracking-wider text-white/50">
+              5 Full Stack · 6 Frontend · 6 Mobile UI
             </p>
             <a
               href="#projects"

@@ -98,6 +98,16 @@ export default function About() {
         </svg>
       ),
     },
+    {
+      name: 'Selenium',
+      category: 'QA & Automation',
+      icon: (
+        <svg viewBox="0 0 128 128" className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" fill="none">
+          <rect x="14" y="14" width="100" height="100" rx="22" fill="#43B02A" />
+          <path d="M40 66L55 81L88 45" stroke="#FFFFFF" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ),
+    },
   ];
 
   const floatingStars = [
@@ -237,7 +247,7 @@ export default function About() {
             {/* Professional Editorial Introduction */}
             <div className="space-y-4 text-base sm:text-lg lg:text-xl font-normal leading-relaxed text-white">
               <p className="text-white drop-shadow-sm">
-                I am <strong className="font-black text-black text-xl sm:text-2xl uppercase tracking-tight bg-white/20 px-2 py-0.5 rounded-md">AYUSH GAUR</strong>, a Full Stack Developer specializing in Java, Spring Boot, and the MERN stack, currently pursuing MCA from KNIT Sultanpur with an 8.99 CGPA.
+                I am <strong className="font-black text-black text-xl sm:text-2xl uppercase tracking-tight bg-white/20 px-2 py-0.5 rounded-md">AYUSH GAUR</strong>, a Full Stack Developer specializing in Java, Spring Boot, and the MERN stack, and I have completed my MCA from KNIT Sultanpur with an 8.99 CGPA.
               </p>
               <p className="text-white/90 leading-relaxed text-sm sm:text-base lg:text-lg">
                 I build secure, scalable backend systems with Spring Boot and Node.js, and pair them with responsive React interfaces — from RESTful APIs and JWT authentication to full production deployments.
